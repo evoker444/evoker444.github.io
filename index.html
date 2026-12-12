@@ -1,1 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,notranslate,noimageindex">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="baidu-spider" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate,max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="-1">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<link rel="preconnect" href="" disabled>
+<link rel="dns-prefetch" href="" disabled>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src * data:; object-src 'none'; base-uri 'self';">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WMH(Evoker444)的网站</title>
+    <link rel="icon" type="image/png" href="https://bkimg.cdn.bcebos.com/pic/1b4c510fd9f9d72a6059ce2a9f7d3f34349b033b0df6">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Noto Sans SC", "Microsoft Yahei", sans-serif;
+            user-select: none !important;
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+        }
+        html{ scroll-behavior: smooth; }
+        body {
+            background-color: #0c0c0c;
+            color: #e6ddc4;
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+            background-image: radial-gradient(rgba(212,175,55,0.06) 1px, transparent 1px);
+            background-size: 30px 30px;
+            -webkit-user-drag: none !important;
+            user-drag: none !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        #particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+        }
+        nav {
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 999;
+            background: rgba(10,10,10,0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 1rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(212,175,55,0.15);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 600;
+            padding-left: 20px;
+            letter-spacing: 1px;
+            color: #d4af37;
+            text-shadow: 0 0 8px rgba(212,175,55,0.3);
+            transition: 0.3s;
+        }
+        .logo:hover{ text-shadow: 0 0 15px rgba(212,175,55,0.6); }
+        .nav-list { padding-right: 5%; }
+        .nav-list a {
+            color: #d4af37;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 16px;
+            transition: all 0.25s ease;
+            position: relative;
+            padding: 6px 0;
+        }
+        .nav-list a:hover {
+            color: #ffe082;
+            text-shadow: 0 0 6px rgba(255,224,130,0.4);
+        }
+        .nav-list a::after{
+            content: '';
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg,transparent,#ffe082);
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            transition: 0.3s ease;
+            border-radius: 2px;
+        }
+        .nav-list a:hover::after{ width: 100%; }
 
+        .banner {
+            margin-top: 70px;
+            height: 420px;
+            background: linear-gradient(135deg, rgba(26,21,0,0.8), rgba(184,144,40,0.4), rgba(212,175,55,0.35));
+            background-size: 200% 200%;
+            animation: gradientBg 8s ease infinite;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .banner::before{
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle,rgba(212,175,55,0.2),transparent 70%);
+            top: -100px;
+            right: -100px;
+            border-radius: 50%;
+        }
+        .banner::after{
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle,rgba(212,175,55,0.15),transparent 70%);
+            bottom: -80px;
+            left: -80px;
+            border-radius: 50%;
+        }
+        @keyframes gradientBg{
+            0%{background-position:0% 50%}
+            50%{background-position:100% 50%}
+            100%{background-position:0% 50%}
+        }
+        .banner h1 {
+            font-size: 46px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            color: #ffe082;
+            text-shadow: 0 0 20px rgba(212,175,55,0.5);
+            background: linear-gradient(90deg,#ffe082,#f2bc57);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .banner h2 {
+            margin-bottom:12px;
+            color: #ffe082;
+            font-weight: 400;
+            letter-spacing: 1px;
+            opacity: 0.95;
+        }
+        .banner p {
+            font-size: 18px;
+            max-width: 650px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            text-shadow: 0 1px 3px #000;
+        }
+        .btn {
+            padding: 13px 40px;
+            background: linear-gradient(135deg,#d4af37,#f2bc57);
+            color: #0a0a0a;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 18px rgba(212,175,55,0.35);
+            letter-spacing: 1px;
+        }
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(212,175,55,0.5);
+        }
+        .btn:active{ transform: translateY(0) scale(1); }
+
+        .visit-count{
+            color:#d4af37;
+            margin-top:15px;
+            font-size:15px;
+            opacity:0.9;
+            text-shadow: 0 0 5px rgba(212,175,55,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 90px auto 0;
+            padding: 0 20px;
+        }
+        .title-box {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .title-box.top-margin { margin-top: 80px; }
+        .title-box h2 {
+            font-size: 34px;
+            color: #d4af37;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 0 10px rgba(212,175,55,0.25);
+        }
+        .title-box h2::after{
+            content: '';
+            width: 70%;
+            height: 3px;
+            background: linear-gradient(90deg,transparent,#d4af37,transparent);
+            position: absolute;
+            bottom: -10px;
+            left: 15%;
+            border-radius: 3px;
+        }
+
+        .card-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 35px;
+        }
+        .card {
+            background: rgba(31, 31, 31, 0.55);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(212,175,55,0.25);
+            padding: 38px 28px;
+            border-radius: 24px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before{
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,transparent,rgba(212,175,55,0.08),transparent);
+            transition: left 0.5s ease;
+        }
+        .card:hover::before{ left: 100%; }
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: rgba(212, 175, 55, 0.7);
+            box-shadow: 0 15px 45px rgba(212,175,55,0.3);
+            background: rgba(40,40,40,0.6);
+        }
+        .card-icon{
+            font-size: 52px;
+            margin-bottom:18px;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 6px rgba(212,175,55,0.3));
+        }
+        .card:hover .card-icon{
+            transform: scale(1.15) rotate(3deg);
+            filter: drop-shadow(0 0 14px rgba(212,175,55,0.55));
+        }
+        .card h3 {
+            font-size: 23px;
+            color: #f2bc57;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .card h3 a {
+            color: #f2bc57;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .card h3 a:hover{ text-shadow: 0 0 8px rgba(242,188,87,0.5); }
+        .tool-desc{
+            font-size:15px;
+            color:#998045;
+            margin-bottom:24px;
+            line-height:1.6;
+        }
+        .card-link-item {
+            display:block;
+            text-decoration: none;
+            color: #ffe082;
+            background:rgba(212,175,55,0.08);
+            border:1px solid rgba(212,175,55,0.18);
+            padding:9px 12px;
+            margin:10px 0;
+            border-radius:12px;
+            transition:all 0.28s ease;
+        }
+        .card-link-item:hover{
+            color:#ffffff;
+            background:rgba(212,175,55,0.22);
+            border-color:rgba(212,175,55,0.45);
+            transform: translateY(-3px);
+            box-shadow:0 6px 16px rgba(212,175,55,0.18);
+        }
+
+        .mask{
+            display:none;
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.85);
+            z-index:9999;
+            align-items:center;
+            justify-content:center;
+            backdrop-filter: blur(6px);
+        }
+        .popup-box{
+            width: 90%;
+            max-width: 520px;
+            background:#181818;
+            border:1px solid #d4af37;
+            border-radius:20px;
+            padding:35px;
+            color:#e6ddc4;
+            box-shadow: 0 0 30px rgba(212,175,55,0.25);
+            animation: popShow 0.3s ease;
+        }
+        @keyframes popShow{
+            from{transform: scale(0.9);opacity:0;}
+            to{transform: scale(1);opacity:1;}
+        }
+        .close-btn{
+            margin-top:25px;
+            padding:10px 28px;
+            border-radius:30px;
+            border:none;
+            background:linear-gradient(135deg,#d4af37,#f2bc57);
+            color:#000;
+            cursor:pointer;
+            font-weight:600;
+            transition:0.3s;
+        }
+        .close-btn:hover{
+            box-shadow: 0 0 15px rgba(212,175,55,0.4);
+            transform: translateY(-3px);
+        }
+
+        footer {
+            background: rgba(8,8,8,0.7);
+            color: #b89028;
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 120px;
+            border-top: 1px solid rgba(212,175,55,0.2);
+            box-shadow: inset 0 5px 15px rgba(0,0,0,0.4);
+        }
+        footer img {
+            width: auto;
+            height: 160px;
+            filter: brightness(1.25) drop-shadow(0 0 10px rgba(212,175,55,0.3));
+            margin-bottom: 18px;
+            transition: 0.3s;
+        }
+        footer img:hover{ transform: scale(1.05); }
+        footer p{
+            font-size:14px;
+            opacity:0.85;
+            letter-spacing: 0.5px;
+        }
+
+        @media(max-width:768px){
+            .banner{ height: 360px; }
+            .banner h1{ font-size:32px; }
+            .nav-list a{ margin-left:12px; font-size:14px; }
+            .logo{ font-size:18px; padding-left:10px; }
+            .card{ padding:30px 22px; }
+            .card-icon{ font-size:46px; }
+            .title-box h2{ font-size:28px; }
+            .card-link-item{ padding:8px 10px; font-size:14px; }
+        }
+        @media print {
+            html,body {
+                display: none !important;
+                visibility: hidden !important;
+            }
+        }
+    </style>
+    <!-- view-source 检测 -->
+    <script>
+(function(){
+    function checkViewSource(){
+        const href = window.location.href;
+        if(href.includes('view-source:')){
+            window.location.href = "/";
+            return;
+        }
+    }
+    checkViewSource();
+    setInterval(checkViewSource, 800);
+
+    const oriAssign = window.location.assign;
+    window.location.assign = function(url){
+        if(String(url).startsWith('view-source:')){ return; }
+        return oriAssign.call(this,url);
+    }
+    const oriReplace = window.location.replace;
+    window.location.replace = function(url){
+        if(String(url).startsWith('view-source:')){ return; }
+        return oriReplace.call(this,url);
+    }
+
+    if(window.top !== window.self){
+        window.top.location.replace(window.location.href);
+    }
+    window.addEventListener('message',e=>{
+        if(e.source !== window) window.location.reload();
+    })
+})();
+    </script>
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <div class="mask" id="articleMask">
+        <div class="popup-box">
+            <p>这里可以存放多个麦块生物们写的神人文章（还在收集）<br/>后续可以新增文章列表，做成独立的文章页面。</p>
+            <button class="close-btn" id="closePopup">关闭</button>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo"><span>WMH(Evoker444)的网站</span></div>
+        <div class="nav-list">
+            <a href="#home">首页</a>
+            <a href="#service">功能导航</a>
+            <a href="#contact">关于本站</a>
+        </div>
+    </nav>
+
+    <section class="banner" id="home">
+        <h1>欢迎访问 WMH(Evoker444) 的个人站点</h1>
+        <h2>个人资源导航 · 学习 · 娱乐 · 工具合集</h2>
+        <p>本站整合编程学习平台、Minecraft游戏资源、好友站点与实用工具，是自用一站式导航主页。</p>
+        <button class="btn" id="popBtn">点击查看警告</button>
+        <div class="visit-count" id="visitText">页面访问次数：加载中...</div>
+    </section>
+
+    <div class="container">
+        <div class="title-box" id="service"><h2>功能卡片导航</h2></div>
+        <div class="card-wrap">
+            <div class="card">
+                <div class="card-icon">💻</div>
+                <h3>编程学习平台</h3>
+                <div class="tool-desc">算法刷题、OI学习、在线编程练习平台汇总</div>
+                <a class="card-link-item" href="http://youngcoder.cn/" target="_blank">YCOJ</a>
+                <a class="card-link-item" href="https://www.luogu.com.cn/" target="_blank">洛谷题库</a>
+                <a class="card-link-item" href="https://oi-wiki.org/" target="_blank">OI Wiki信奥百科</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">⛏️</div>
+                <h3>Minecraft 资源</h3>
+                <div class="tool-desc">我的世界官方百科、模组查询、版本资料查询</div>
+                <a class="card-link-item" href="https://zh.minecraft.wiki/w/Minecraft_Wiki" target="_blank">Minecraft Wiki官方百科</a>
+                <a class="card-link-item" href="https://www.mcmod.cn/" target="_blank">mcmod模组百科</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌐</div>
+                <h3>好友个人站点</h3>
+                <div class="tool-desc">其他麦块生物的个人主页与资源站</div>
+                <a class="card-link-item" href="https://cyq142857.rth1.xyz/" target="_blank">cyq142857(陈允琦)</a>
+                <a class="card-link-item" href="https://xiaoziyi11.rth1.xyz/" target="_blank">xiaoziyi11(肖梓逸)</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">📦</div>
+                <h3>多个实用工具</h3>
+                <div class="tool-desc">大容量网盘，用于各类资源收纳存储</div>
+                <a class="card-link-item" href="https://www.123pan.com/" target="_blank">123云盘</a>
+            </div>
+			<div class="card">
+                <div class="card-icon">🎮</div>
+                <h3>多个游戏平台</h3>
+                <div class="tool-desc">各类小游戏平台游玩入口</div>
+                <a class="card-link-item" href="" target="_blank">待补充游戏站点</a>
+            </div>
+            <div class="card" id="articleCard">
+                <div class="card-icon">📖</div>
+                <h3>神人文章专栏</h3>
+                <div class="tool-desc">各处收集的几篇神人文章（点击弹窗查看）</div>
+            </div>
+        </div>
+		<div class="title-box top-margin"><h2>麦块生物</h2></div>
+        <div class="card-wrap">
+            <div class="card">
+                <div class="card-icon">📜</div>
+                <h3><a href="https://evoker444.rth1.xyz/麦块生物百科全书.html" target="_blank">麦块生物百科全书</a></h3>
+                <div class="tool-desc">正在更新中（点击标题查看）</div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <img loading="lazy" src="https://bkimg.cdn.bcebos.com/pic/1b4c510fd9f9d72a6059ce2a9f7d3f34349b033b0df6">
+        <p>© 2026 WMH(Evoker444) 个人站点 | 仅供个人学习娱乐使用</p>
+        <p style="margin-top:8px;">所有外链资源归属对应官方平台</p>
+    </footer>
+
+<script>
+// ====================== 访问统计 ======================
+(function(){
+    const visitText = document.getElementById('visitText');
+    function loadVisitStat(){
+        const isLocalFile = window.location.protocol === "file:";
+        if(isLocalFile){
+            let num = Number(localStorage.getItem("vt") || 0);
+            num++;
+            localStorage.setItem("vt", num);
+            visitText.innerText = `页面访问次数：${num} 次（本机预览模式）`;
+            return;
+        }
+        const controller = new AbortController();
+        const timer = setTimeout(()=>{
+            controller.abort();
+            let cacheNum = Number(localStorage.getItem('site_hit')||1);
+            visitText.innerText = `页面访问次数：接口请求超时，本地记录${cacheNum}次`;
+            localStorage.setItem('site_hit',cacheNum+1);
+        },800)
+        fetch('https://api.countapi.xyz/hit/evoker444/sitevisit',{ signal:controller.signal })
+        .then(resp => { clearTimeout(timer); return resp.json() })
+        .then(data => {
+            localStorage.setItem('site_hit',data.value);
+            visitText.innerText = `页面访问次数：${data.value} 次（全网云端统计）`;
+        })
+        .catch(() => {
+            clearTimeout(timer);
+            let cacheNum = Number(localStorage.getItem('site_hit')||1);
+            visitText.innerText = `页面访问次数：云端接口异常，本地记录${cacheNum}次`;
+            localStorage.setItem('site_hit',cacheNum+1);
+        });
+    }
+    loadVisitStat();
+})();
+
+// ====================== 低误报防护核心 ======================
+(function UltimateGuard(){
+    const GUARD_SIGN = "WMH_Evoker444_Ultimate_Protect_2026";
+    const reload = () => window.location.reload();
+
+    try {
+        Object.freeze(window);
+        Object.freeze(document);
+        Object.seal(window);
+        Object.seal(document);
+    } catch(e){}
+
+    // 禁用右键 / 复制 / 拖拽
+    document.oncontextmenu = e => { e.preventDefault(); e.stopImmediatePropagation(); return false; };
+    document.onselectstart = e => { e.preventDefault(); e.stopImmediatePropagation(); return false; };
+    document.oncut       = e => { e.preventDefault(); e.stopImmediatePropagation(); return false; };
+    document.oncopy      = e => { e.preventDefault(); e.stopImmediatePropagation(); return false; };
+    document.onpaste     = e => { e.preventDefault(); e.stopImmediatePropagation(); return false; };
+    document.ondragstart = e => { e.preventDefault(); e.stopImmediatePropagation(); return false; };
+    document.ondrag      = e => { e.preventDefault(); e.stopImmediatePropagation(); return false; };
+    document.ondrop      = e => { e.preventDefault(); e.stopImmediatePropagation(); return false; };
+
+    // 快捷键拦截（F12 / Ctrl+Shift+I/J/C / Ctrl+U/S 等）
+    document.onkeydown = e => {
+        const code = e.keyCode || e.which;
+        if(code === 123){ // F12
+            e.preventDefault(); e.stopImmediatePropagation(); reload(); return false;
+        }
+        if((e.ctrlKey || e.metaKey)){
+            const banKeys = [73,85,83,74,80,67,86,88,75,72,70,76,71,86];
+            if(banKeys.includes(code)){
+                e.preventDefault(); e.stopImmediatePropagation(); return false;
+            }
+        }
+        if(e.shiftKey && code === 123){ e.preventDefault(); e.stopImmediatePropagation(); return false; }
+        if(e.ctrlKey && e.shiftKey && (code === 73 || code === 74 || code === 67)){
+            e.preventDefault(); e.stopImmediatePropagation(); reload(); return false;
+        }
+        if((e.shiftKey && e.metaKey && code === 50) || (e.ctrlKey && e.shiftKey && code === 50)){
+            e.preventDefault(); e.stopImmediatePropagation(); return false;
+        }
+    };
+
+    // 禁止打印
+    window.onbeforeprint = () => { reload(); return false; };
+    window.onafterprint = reload;
+
+    // 低误报开发者工具检测：去掉 debugger 计时，尺寸阈值 160px，连续两次才触发
+    let devHit = 0;
+    function detectDevTools(){
+        const wDiff = window.outerWidth - window.innerWidth;
+        const hDiff = window.outerHeight - window.innerHeight;
+        const threshold = 160;
+        if(wDiff > threshold || hDiff > threshold){
+            devHit++;
+            if(devHit >= 2){ // 连续两次命中才处理，避免一次缩放/弹窗误报
+                devHit = 0;
+                reload();
+            }
+        } else {
+            devHit = 0; // 正常状态清零
+        }
+    }
+    setInterval(detectDevTools, 2000); // 2 秒一次，降低 CPU 占用与误触
+
+    // 控制台静默
+    const emptyFunc = ()=>{};
+    console.log = console.dir = console.info = console.warn = console.error = console.debug = console.trace = console.table = emptyFunc;
+
+    // 防护签名完整性校验
+    setInterval(()=>{
+        if(window.__guardSign !== GUARD_SIGN){
+            reload();
+        }
+    }, 1500);
+
+    // 限制外部 fetch / XHR（保留 countapi.xyz）
+    const originalFetch = window.fetch;
+    window.fetch = function(...args){
+        const url = String(args[0]);
+        const selfHost = window.location.host;
+        if(!url.includes(selfHost) && !url.includes("countapi.xyz")){
+            return Promise.reject("外部资源抓取已拦截");
+        }
+        return originalFetch.apply(this, args);
+    };
+
+    const originalXHR = window.XMLHttpRequest;
+    window.XMLHttpRequest = function(){
+        const xhr = new originalXHR();
+        const originalOpen = xhr.open;
+        xhr.open = function(method, url){
+            const u = String(url);
+            const selfHost = window.location.host;
+            if(!u.includes(selfHost) && !u.includes("countapi.xyz")){
+                return Promise.reject("跨域抓取已拦截");
+            }
+            return originalOpen.apply(this, arguments);
+        };
+        return xhr;
+    };
+
+    window.__guardSign = GUARD_SIGN;
+})();
+
+// ====================== 全局粒子 ======================
+(function(){
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let w, h, dots = [];
+    let mainAnim = null;
+    function resize(){
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    class Dot{
+        constructor(){
+            this.x = Math.random() * w;
+            this.y = Math.random() * h;
+            this.r = Math.random() * 1.5 + 0.5;
+            this.speedX = (Math.random() - 0.5) * 0.4;
+            this.speedY = (Math.random() - 0.5) * 0.4;
+        }
+        update(){
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if(this.x < 0 || this.x > w) this.speedX *= -1;
+            if(this.y < 0 || this.y > h) this.speedY *= -1;
+        }
+        draw(){
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(212, 175, 55, 0.4)";
+            ctx.fill();
+        }
+    }
+    for(let i = 0; i < 2000; i++) dots.push(new Dot());
+    function animate(){
+        ctx.clearRect(0, 0, w, h);
+        for(const dot of dots){ dot.update(); dot.draw(); }
+        mainAnim = requestAnimationFrame(animate);
+    }
+    animate();
+    document.addEventListener('visibilitychange',()=>{
+        if(document.hidden){ cancelAnimationFrame(mainAnim); }
+        else{ animate(); }
+    })
+})();
+
+// ====================== 页面交互 ======================
+(function(){
+    const popBtn = document.getElementById('popBtn');
+    const articleCard = document.getElementById("articleCard");
+    const mask = document.getElementById("articleMask");
+    const closePopup = document.getElementById("closePopup");
+    const nav = document.querySelector('nav');
+
+    popBtn.onclick = () => {
+        alert('jc我源代码的人是cs（特别提醒xiaoziyi11和cyq142857，免得他们乱扒源码');
+    };
+    articleCard.onclick = () => { mask.style.display = "flex"; };
+    closePopup.onclick = () => { mask.style.display = "none"; };
+
+    let scrollTimer = null;
+    window.addEventListener('scroll', () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(()=>{
+            nav.style.background = window.scrollY > 50 ? 'rgba(10,10,10,0.95)' : 'rgba(10,10,10,0.85)';
+        },30)
+    },{passive:true});
+})();
+</script>
+
+</body>
+</html>
