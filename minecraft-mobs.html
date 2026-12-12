@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="referrer" content="no-referrer">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>麦块生物百科全书</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Noto Sans SC", "Microsoft Yahei", sans-serif;
+        }
+        html{
+            scroll-behavior: smooth;
+        }
+        body {
+            background: linear-gradient(180deg, #4b3910 0%, #1a1407 25%, #000000 50%, #1a1407 75%, #4b3910 100%);
+            color: #e6ddc4;
+            line-height: 1.8;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        #particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+        }
+
+        /* 按钮容器，粘滞定位 */
+        .nav-wrap{
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            padding: 18px 20px;
+            background: transparent;
+        }
+        .back-btn{
+            display: inline-block;
+            padding: 9px 20px;
+            background: rgba(212,175,55,0.25);
+            backdrop-filter: blur(8px);
+            border: 1px solid #d4af37;
+            color: #ffe082;
+            text-decoration: none;
+            border-radius: 999px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .back-btn:hover{
+            background: rgba(212,175,55,0.45);
+            box-shadow: 0 0 15px rgba(212,175,55,0.35);
+        }
+
+        .banner {
+            padding: 20px 20px 0 20px;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .banner h1 {
+            font-size: 44px;
+            margin: 0;
+            letter-spacing: 1px;
+            color: #ffe082;
+            text-shadow: 0 0 15px rgba(212,175,55,0.4);
+        }
+        .banner p {
+            font-size: 19px;
+            max-width: 700px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 55px auto 0;
+            padding: 0 20px;
+            padding-bottom: 80px;
+        }
+        .title-box {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .title-box h2 {
+            font-size: 30px;
+            color: #d4af37;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+        .title-box h2::after{
+            content: '';
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg,transparent,#d4af37,transparent);
+            position: absolute;
+            bottom: -8px;
+            left: 20%;
+            border-radius: 3px;
+        }
+
+        .intro-card{
+            background: rgba(31, 31, 31, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212,175,55,0.2);
+            padding: 40px;
+            border-radius: 20px;
+            transition: 0.4s ease;
+        }
+        .intro-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 10px 35px rgba(212,175,55,0.2);
+            background: rgba(40,40,40,0.5);
+        }
+        .intro-card h3{
+            color: #f2bc57;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+        .intro-card p{
+            font-size: 17px;
+            margin-bottom: 12px;
+            color:#e6ddc4;
+        }
+
+        @media(max-width:768px){
+            .banner h1{
+                font-size:32px;
+            }
+            .banner{
+                padding: 10px 20px 0 20px;
+            }
+            .container{
+                margin-top: 15px;
+            }
+            .nav-wrap{
+                padding:12px 12px;
+            }
+            .back-btn{
+                padding:7px 15px;
+                font-size:15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <!-- 顶部导航栏，使用sticky，往下滚动就会被内容遮挡 -->
+    <div class="nav-wrap">
+        <a href="https://evoker444.rth1.xyz/" class="back-btn">← 返回主页</a>
+    </div>
+
+    <section class="banner" id="home">
+        <h1>麦块生物百科全书（麦块生物那些事儿）</h1>
+    </section>
+
+    <div class="container" id="about">
+        <div class="title-box">
+            <h2>麦块生物简介</h2>
+        </div>
+        <div class="intro-card">
+            <h3>关于麦块</h3>
+            <p> Minecraft（中文译作《我的世界》，又称（《当个创世神》或《麦块》）是一款由Mojang Studios开发的3D沙盒类电子游戏。游戏最初于2009年5月17日作为Classic版本发布，历经数年更新后于2011年11月18日发布正式版。至今，Minecraft的游戏平台已涵盖移动设备和游戏主机。
+
+Minecraft着重于让玩家探索、交互并改变一个动态生成1m³大小方块的世界。除方块外，环境中还包括动植物与物品。游戏内容包括采集矿石，与敌对生物战斗，收集游戏中的各种资源来合成新的方块与工具。开放的游戏模式允许玩家在各类多人服务器或单人地图中创造建筑物与艺术作品。其他内容包括用于逻辑运算与远程控制的红石电路、矿车及铁轨，以及称之为“下界”的神秘维度。最终，玩家可选择前往名为“末地”的维度，击败末影龙。—— 本文转载自 Minecraft Wiki </p>
+            <br>
+            <h3>关于麦块生物</h3>
+            <p></p>
+        </div>
+    </div>
+
+<script>
+(function(){
+    const canvas=document.getElementById('particles');
+    const ctx=canvas.getContext('2d');
+    let w,h,dots=[];
+    function resize(){
+        w=canvas.width=window.innerWidth;
+        h=canvas.height=window.innerHeight;
+    }
+    resize();
+    window.onresize=resize;
+
+    class Dot{
+        constructor(){
+            this.x=Math.random()*w;
+            this.y=Math.random()*h;
+            this.size = Math.floor(Math.random() * 3) + 2;
+            this.speedX=(Math.random()-0.5)*0.35;
+            this.speedY=(Math.random()-0.5)*0.35;
+            this.alpha = Math.random() * 0.4 + 0.15;
+        }
+        update(){
+            this.x+=this.speedX;
+            this.y+=this.speedY;
+            if(this.x<0||this.x>w) this.speedX*=-1;
+            if(this.y<0||this.y>h) this.speedY*=-1;
+        }
+        draw(){
+            ctx.save();
+            ctx.globalAlpha = this.alpha;
+            ctx.fillStyle = "#ffd770";
+            ctx.fillRect(this.x, this.y, this.size, this.size);
+            ctx.restore();
+        }
+    }
+    for(let i=0;i<120;i++) dots.push(new Dot());
+
+    function animate(){
+        ctx.clearRect(0,0,w,h);
+        dots.forEach(item=>{item.update();item.draw();});
+        requestAnimationFrame(animate);
+    }
+    animate();
+})();
+</script>
+
+</body>
+</html>
